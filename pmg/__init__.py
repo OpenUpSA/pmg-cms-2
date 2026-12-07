@@ -90,8 +90,8 @@ mail = Mail(app)
 ma = Marshmallow(app)
 
 UPLOAD_PATH = app.config["UPLOAD_PATH"]
-if not os.path.isdir(UPLOAD_PATH):
-    os.mkdir(UPLOAD_PATH)
+# gunicorn workers start concurrently, so another one may create this first
+os.makedirs(UPLOAD_PATH, exist_ok=True)
 
 # override flask mail's send operation to inject some customer headers
 original_send = mail.send

@@ -7,6 +7,7 @@ ENV PYTHONUNBUFFERED=1 \
 RUN set -ex \
     && addgroup --system --gid 1001 appuser \
     && adduser --system --uid 1001 --gid 1001 --no-create-home appuser \
+    && sed -i 's|http://deb.debian.org/debian-security|http://archive.debian.org/debian-security|' /etc/apt/sources.list \
     && apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y build-essential \
